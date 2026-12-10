@@ -1,0 +1,36 @@
+# Merge without conflict
+I definitions.inc
+> init
+<<<
++ f.txt wug.txt
++ g.txt notwug.txt
+> add f.txt
+<<<
+> add g.txt
+<<<
+> commit "wug and notwug"
+<<<
++ cat.txt cat.txt
+> add cat.txt
+<<<
+> rm f.txt
+<<<
+* f.txt
+> status
+=== Branches ===
+\*master
+
+=== Staged Files ===
+cat.txt
+
+=== Removed Files ===
+f.txt
+
+=== Modifications Not Staged For Commit ===
+
+=== Untracked Files ===
+${ARBLINES}
+<<<*
+> commit "removed"
+<<<
+* f.txt

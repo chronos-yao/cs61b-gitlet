@@ -1,0 +1,39 @@
+# Merge without conflict
+# splitpoint contains only f.txt
+# master contains only g.txt
+# current head contains f.txt and g.txt
+# desired outcome: f.txt removed and g.txt stays
+I definitions.inc
+> init
+<<<
++ f.txt wug.txt
+> add f.txt
+<<<
+> commit "only wug"
+<<<
+> branch "other"
+<<<
++ g.txt notwug.txt
+> add g.txt
+<<<
+> commit "notwug added"
+<<<
+> rm f.txt
+<<<
+* f.txt
+= g.txt notwug.txt
+> commit "only notwug"
+<<<
+> checkout "other"
+<<<
+* g.txt
+= f.txt wug.txt
++ g.txt notwug.txt
+> add g.txt
+<<<
+> commit "wug and notwug"
+<<<
+> merge "master"
+<<<
+* f.txt
+= g.txt notwug.txt
